@@ -1,116 +1,150 @@
-/* 2027 style enhancements for douglasweant.com
-   Native CSS features, glass accents, better a11y, view transitions prep, dual-reader support.
-   Loaded after existing styles so it can refine the fleet experience. */
+/* Award-level polish layer for douglasweant.com
+   Builds on the existing 2027.css. Focus: typography hierarchy, spacing rhythm,
+   refined micro-interactions, visual weight, and usability clarity.
+   Targets the fleet landing and section cards without breaking JS. */
 
-:root {
-  color-scheme: dark;
-  --night: oklch(0.12 0.02 250);
-  --deep: oklch(0.16 0.03 250);
-  --sea: oklch(0.22 0.04 250);
-  --line: oklch(0.35 0.04 250);
-  --foam: oklch(0.92 0.01 250);
-  --mist: oklch(0.72 0.02 250);
-  --lamp: oklch(0.88 0.12 85);
-  --flag: oklch(0.65 0.18 25);
-  --cyan: oklch(0.75 0.12 200);
-  --glass: color-mix(in oklch, var(--deep) 75%, transparent);
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --night: oklch(0.98 0.005 250);
-    --deep: oklch(0.95 0.01 250);
-    --foam: oklch(0.18 0.02 250);
-    --mist: oklch(0.45 0.02 250);
-    --lamp: oklch(0.55 0.15 85);
-    --flag: oklch(0.55 0.18 25);
-  }
-}
-
-/* View transitions for section switches (progressive enhancement) */
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.35s;
-}
-
-/* Glass layers for command panels and overlays */
-.glass,
-[class*="bg-[#020a14]"],
-button.group {
-  background: var(--glass) !important;
-  backdrop-filter: blur(12px) saturate(1.2);
-  border: 1px solid color-mix(in oklch, var(--line) 60%, transparent);
-  box-shadow: 0 4px 24px color-mix(in oklch, var(--night) 40%, transparent);
-}
-
-/* Stronger focus for keyboard and 2027 a11y baseline */
-:focus-visible {
-  outline: 3px solid var(--lamp);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Reduced motion: already partially handled; reinforce */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-  }
-}
-
-/* Container query friendly cards (bento-ready) */
-.fleet-card {
-  container-type: inline-size;
-}
-
-@container (min-width: 280px) {
-  .fleet-card h3 {
-    font-size: 1.25rem;
-  }
-}
-
-/* Better text wrapping and balance for large display type */
-h1, h2, .display {
-  text-wrap: balance;
-  text-wrap: pretty;
-}
-
-/* Linear / low-motion mode helper (toggled via class on html or body) */
-.linear-mode #root > * {
-  display: block !important;
-  position: static !important;
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-.linear-mode button.group {
-  margin-bottom: 1rem;
-}
-
-/* Subtle human craft: slight organic feel on decorative elements without breaking mono */
-.organic {
-  border-radius: 2px 4px 3px 5px;
-}
-
-/* AI-agent friendly: ensure landmarks and skip remain strong */
-.skip:focus {
-  position: fixed;
-  top: 8px;
-  left: 8px;
-  z-index: 9999;
-  background: var(--lamp);
-  color: var(--night);
-  padding: 8px 14px;
+/* Stronger display hierarchy for the name lockup */
+h1, .text-\[clamp\(3\.6rem\,12\.5vw\,10rem\)\], 
+[class*="DOUGLAS"], 
+div:has(> span:contains("DOUGLAS")) {
+  letter-spacing: -0.02em;
   font-weight: 500;
+  line-height: 0.88;
+}
+
+/* Refine the large name presentation */
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tighter, more intentional tracking on utility labels */
+[class*="tracking-\[0.3em\]"],
+[class*="tracking-\[0.2em\]"],
+[class*="tracking-\[0.18em\]"] {
+  letter-spacing: 0.14em !important;
+  font-weight: 500;
+}
+
+/* Elevated section cards */
+button.group {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              border-color 0.25s ease,
+              box-shadow 0.35s ease !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  background: rgba(2, 10, 20, 0.6) !important;
+  backdrop-filter: blur(16px) saturate(1.15) !important;
+}
+
+button.group:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(255, 241, 191, 0.35) !important;
+  background: rgba(10, 22, 41, 0.75) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45),
+              0 0 0 1px rgba(255, 241, 191, 0.08) !important;
+}
+
+button.group:active {
+  transform: translateY(-1px) !important;
+}
+
+/* Accent line on cards becomes more deliberate */
+button.group > div:first-child {
+  height: 2px !important;
+  transition: height 0.3s ease, opacity 0.3s ease;
+}
+
+button.group:hover > div:first-child {
+  height: 3px !important;
+  opacity: 1;
+}
+
+/* Top navigation buttons */
+button.relative {
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease !important;
+  border-color: rgba(255,255,255,0.12) !important;
+}
+
+button.relative:hover,
+button.relative:focus-visible {
+  border-color: #FFF1BF !important;
+  color: #FFF1BF !important;
+  background: rgba(255, 241, 191, 0.06) !important;
+}
+
+/* Improve the main name and tagline breathing room */
+.mid, [class*="mt-14"], [class*="mt-20"] {
+  margin-top: clamp(2.5rem, 8vw, 5rem) !important;
+}
+
+/* Better card internal spacing and type scale */
+button.group .text-\[16px\],
+button.group .md\:text-\[18px\] {
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem) !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.2 !important;
+}
+
+button.group .text-\[10px\] {
+  font-size: 0.68rem !important;
+  letter-spacing: 0.12em !important;
+  opacity: 0.7;
+}
+
+/* Concept line gets more breathing room and restraint */
+[class*="mt-8"][class*="text-\[9px\]"] {
+  max-width: 52ch !important;
+  margin-inline: auto !important;
+  line-height: 1.65 !important;
+  letter-spacing: 0.08em !important;
+  opacity: 0.55 !important;
+}
+
+/* Selection color that matches the lamp accent */
+::selection {
+  background: #FFF1BF;
+  color: #070B14;
+}
+
+/* Smoother focus for keyboard users */
+:focus-visible {
+  outline: 2px solid #FFF1BF !important;
+  outline-offset: 3px !important;
+  border-radius: 2px;
+}
+
+/* Subtle entry polish for the hero area */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#root > div > div:first-child {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  button.group,
+  button.relative,
+  #root > div > div:first-child {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Mobile refinements: prevent cramped tracking and improve touch targets */
+@media (max-width: 640px) {
+  button.group {
+    padding: 1.1rem 1rem !important;
+  }
+  [class*="tracking-\[0.3em\]"],
+  [class*="tracking-\[0.2em\]"] {
+    letter-spacing: 0.1em !important;
+  }
+  button.relative {
+    min-height: 36px;
+  }
 }
