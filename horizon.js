@@ -420,7 +420,7 @@ function mountLab(root, logic, reduce) {
     root.append(el('p', 'lab-note', saveFailed
       ? 'Browser storage is unavailable. Progress lasts for this visit.'
       : 'Progress and streaks stay in this browser. No account is required.'));
-    root.append(el('p', 'lab-note', 'A new watch starts at midnight Pacific. Seven cases rotate. Exposure and disruption are exercise points, not real-world risk estimates.'));
+    root.append(el('p', 'lab-note', 'A new case starts at midnight Pacific. The Pacific date picks one of ' + logic.scenarios.length + ' fictional exercises, and everyone sees that same exercise until the next midnight. Exposure and disruption are exercise points, not real-world risk estimates.'));
 
     if (moveFocus && booted) {
       const focusable = root.querySelector('.lab-prompt, h3, .verdict');
