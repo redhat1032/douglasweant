@@ -89,5 +89,5 @@ window.DailyChallenge = function DailyChallenge({React:R}) {
  el('p',{className:'lab-note'},'New watch at midnight Pacific. Seven curated cases rotate weekly. Exposure and disruption are game points, not real-world risk estimates. Fictional training scenarios.')
  ));
 };
-window.DailyLabLogic={dayKey,dayNumber,streak,valid,scenarios};
+window.DailyLabLogic={dayKey,dayNumber,streak,valid,scenarios,read,KEY};
 })();
