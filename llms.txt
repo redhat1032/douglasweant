@@ -5,7 +5,7 @@ Personal site of Douglas Weant, founder of WeanTech LLC (https://weantech.com), 
 ## Pages
 
 - [Home](https://douglasweant.com/): Background, public projects, study, a daily "Spot the Intruder" exercise, and contact.
-- [Academic showcase](https://douglasweant.com/wgu-showcase/): Thirty-six courses across three WGU degrees (B.S. 2024 and M.S. 2025 in Cybersecurity and Information Assurance complete; M.S. in Computer Science, AI and ML in progress).
+- [Academic showcase](https://douglasweant.com/wgu-showcase/): Three WGU degrees (B.S. 2024 and M.S. 2025 in Cybersecurity and Information Assurance complete; M.S. in Computer Science, AI and ML in progress).
 - [Field notes](https://douglasweant.com/blog/): Notes. No entries yet.
 
 ## Elsewhere
