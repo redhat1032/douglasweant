@@ -158,7 +158,7 @@
       }
       if (dish) {
         const aim = Math.atan2(sy - ground.gy, sx - ground.gx) * 180 / Math.PI;
-        dish.setAttribute('transform', 'rotate(' + (aim - ground.stationAngle).toFixed(1) + ')');
+        dish.setAttribute('transform', 'translate(0 -7) rotate(' + (aim - ground.stationAngle).toFixed(1) + ')');
       }
     };
     let phi = 0.3, theta = 0.9, raf = 0, last = 0, visible = true;
