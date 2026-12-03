@@ -274,7 +274,7 @@ html.js:not(.rm) .reveal.visible{opacity:1;transform:none}
 }
 
 /* Orbit illustration details */
-.landmass{fill:#52634f;stroke:#95a38a;stroke-width:.7;opacity:.88}
+.landmasses{fill:#52634f;stroke:#95a38a;stroke-width:.7;opacity:.88}
 .solar-wing{fill:#253b58;stroke:#d8bb78;stroke-width:.75}
 .solar-cells{fill:none;stroke:#8ea4bf;stroke-width:.55;opacity:.9}
 .sat-bus{fill:#a88c58;stroke:#f0d391;stroke-width:.8}
