@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="/assets/site/apple-touch-icon.png">
   <link rel="preload" href="/assets/site/fonts/SourceSerif4-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/site/fonts/IBMPlexSans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261203b">
+  <link rel="stylesheet" href="/assets/site.css?v=20261203c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +40,7 @@
         "name": "Douglas Weant",
         "alternateName": "Douglas Robert Weant",
         "url": "https://douglasweant.com/",
-        "email": "douglas@weantech.com",
+        "email": "dweant@proton.me",
         "jobTitle": "Founder, WeanTech LLC",
         "description": "Navy signalman and Master-at-Arms, then NCOIC of Combat Arms Training and Maintenance for an Air Force Reserve air wing. Graduate degrees in cybersecurity from WGU, an MSCS in AI and machine learning in progress, and founder of WeanTech LLC, which is moving into satellite and ground-segment cybersecurity.",
         "worksFor": { "@type": "Organization", "name": "WeanTech LLC", "url": "https://weantech.com/" },
@@ -68,7 +68,6 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" aria-label="Primary">
         <a href="#weantech">WeanTech</a>
-        <a href="#work">Work</a>
         <a href="#path">Path</a>
         <a href="#study">Study</a>
         <a href="#watch">Watch</a>
@@ -88,7 +87,6 @@
           <p class="lede">I run <a href="https://weantech.com">WeanTech LLC</a>, a small company moving into satellite and ground-segment cybersecurity. Before that: Navy signalman and Master-at-Arms, then NCOIC of Combat Arms Training and Maintenance (CATM) for an Air Force Reserve air wing, and hands-on research and development in food manufacturing. Two WGU cybersecurity degrees are complete, and a master's in computer science, AI and machine learning, is still underway.</p>
           <div class="actions">
             <a class="btn solid" href="#weantech">WeanTech</a>
-            <a class="btn ghost" href="#work">The work</a>
             <a class="btn ghost" href="#contact">Write</a>
           </div>
           <ul class="marks">
@@ -102,7 +100,7 @@
           </ul>
         </div>
         <figure class="orbit-fig" id="orbit">
-          <svg viewBox="8 72 384 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A small satellite on a tilted orbit around a slowly turning dark planet, with a ground station on the surface.">
+          <svg viewBox="8 72 384 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concept illustration of Earth with continents and latitude-longitude lines, a small low-Earth-orbit satellite with twin solar-array wings, and a tracking ground dish linked by radio signal. Not to scale.">
             <defs>
               <radialGradient id="planetFill" cx="36%" cy="30%" r="72%">
                 <stop offset="0%" stop-color="#243044"/><stop offset="38%" stop-color="#151d2c"/><stop offset="72%" stop-color="#0c121c"/><stop offset="100%" stop-color="#07090f"/>
@@ -111,19 +109,52 @@
             </defs>
             <g transform="rotate(-20 200 200)">
               <path class="o-back" id="oBack"/>
-              <g id="satBack" class="o-sat-g"><rect class="o-sat" x="-8" y="-2.2" width="6" height="4.4"/><rect class="o-sat" x="-2.6" y="-3.4" width="5.2" height="6.8" rx=".7"/><rect class="o-sat" x="2" y="-2.2" width="6" height="4.4"/></g>
+              <g id="satBack" class="satellite" aria-hidden="true">
+                <rect class="solar-wing" x="-25" y="-5.5" width="14" height="11" rx=".6"/>
+                <path class="solar-cells" d="M-21.5 -5.5V5.5M-18 -5.5V5.5M-14.5 -5.5V5.5M-25 0H-11"/>
+                <rect class="sat-bus" x="-10" y="-7" width="20" height="14" rx="2"/>
+                <path class="sat-detail" d="M-6 -3H6M-6 1H2M-4 4H4"/>
+                <path class="sat-antenna" d="M3 -7L8 -13M7 -13Q13 -11 11 -6"/>
+                <rect class="solar-wing" x="11" y="-5.5" width="14" height="11" rx=".6"/>
+                <path class="solar-cells" d="M14.5 -5.5V5.5M18 -5.5V5.5M21.5 -5.5V5.5M11 0H25"/>
+              </g>
             </g>
             <circle class="o-atmo" cx="200" cy="200" r="114"/>
             <circle cx="200" cy="200" r="110" fill="url(#planetFill)"/>
-            <g clip-path="url(#planetClip)"><path class="o-grid" id="oGrid"/></g>
-            <path class="o-limb" d="M 114.4 128.6 A 110 110 0 0 1 192.6 90.6"/>
-            <circle class="o-gs" id="oGs" r="2.6"/>
+            <g clip-path="url(#planetClip)">
+              <path class="o-grid" id="oGrid"/>
+              <g class="landmasses" id="landmasses" aria-hidden="true">
+                <path d="M180 145L185 136L192 131L201 132L206 137L215 135L220 140L215 147L205 148L199 154L190 152L185 157L179 153Z"/>
+                <path d="M210 130L219 124L232 122L242 125L251 124L263 130L276 137L281 145L272 151L261 149L252 155L243 153L237 160L228 157L222 151L214 149L208 142Z"/>
+                <path d="M190 160L198 153L210 151L222 156L230 165L226 177L221 186L219 201L212 217L205 232L198 224L194 211L190 198L185 187L186 174Z"/>
+                <path d="M274 209L282 205L290 208L294 215L291 222L283 224L276 219Z"/>
+              </g>
+            </g>
+            <path class="o-limb" d="M114.4 128.6 A110 110 0 0 1 192.6 90.6"/>
+            <g id="groundStation" class="ground-station" aria-label="Tracking ground station">
+              <path class="station-mast" d="M0 -1V8M-5 9H5M0 7L-4 9M0 7L4 9"/>
+              <g id="dishAim" class="dish-aim">
+                <path class="station-dish" d="M0 -7Q8 0 0 7"/>
+                <path class="station-feed" d="M0 0L5 0"/>
+                <circle class="station-feedpoint" cx="5" cy="0" r="1"/>
+              </g>
+              <circle class="station-pad" cx="0" cy="0" r="1.7"/>
+            </g>
+            <path class="downlink" id="downlink"/>
             <g transform="rotate(-20 200 200)">
               <path class="o-front" id="oFront"/>
-              <g id="satFront"><rect class="o-sat" x="-8" y="-2.2" width="6" height="4.4"/><rect class="o-sat" x="-2.6" y="-3.4" width="5.2" height="6.8" rx=".7"/><rect class="o-sat" x="2" y="-2.2" width="6" height="4.4"/></g>
+              <g id="satFront" class="satellite" aria-hidden="true">
+                <rect class="solar-wing" x="-25" y="-5.5" width="14" height="11" rx=".6"/>
+                <path class="solar-cells" d="M-21.5 -5.5V5.5M-18 -5.5V5.5M-14.5 -5.5V5.5M-25 0H-11"/>
+                <rect class="sat-bus" x="-10" y="-7" width="20" height="14" rx="2"/>
+                <path class="sat-detail" d="M-6 -3H6M-6 1H2M-4 4H4"/>
+                <path class="sat-antenna" d="M3 -7L8 -13M7 -13Q13 -11 11 -6"/>
+                <rect class="solar-wing" x="11" y="-5.5" width="14" height="11" rx=".6"/>
+                <path class="solar-cells" d="M14.5 -5.5V5.5M18 -5.5V5.5M21.5 -5.5V5.5M11 0H25"/>
+              </g>
             </g>
           </svg>
-          <figcaption>Illustration. Not a live tracker.</figcaption>
+          <figcaption>Illustrative Earth-to-ground link · Not to scale</figcaption>
         </figure>
       </div>
     </section>
@@ -146,66 +177,6 @@
             <a class="btn ghost" href="https://weantech.com/about">About WeanTech</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="work-title">Work on the bench</h2>
-          <p>Public tools. Descriptions match the repositories. Status and limits live in each README.</p>
-        </div>
-        <ol class="work">
-          <li>
-            <a class="work-link" href="https://github.com/redhat1032/kevbrief-space">
-              <span class="idx">01</span>
-              <span>
-                <h3>kevbrief-space</h3>
-                <p>WeanTech's first project. A prototype that ranks small-satellite ground-segment software vulnerabilities by whether the affected component can send spacecraft commands, not by generic severity alone. Open source. It runs on public advisories and a sample inventory, not on anyone's ground station.</p>
-              </span>
-              <span class="go">GitHub</span>
-            </a>
-            <p class="extra"><a href="https://weantech.com/writing/kevbrief-space">Read the write-up on weantech.com</a></p>
-          </li>
-          <li>
-            <a class="work-link" href="https://github.com/redhat1032/ransomware-triage">
-              <span class="idx">02</span>
-              <span>
-                <h3>ransomtriage</h3>
-                <p>Offline, privacy-preserving first-hour ransomware triage. It suggests a likely family, notes whether a free decryptor is known, extracts indicators, and prints a first-hour checklist. Nothing is uploaded. Beta: a lead, not a conclusion.</p>
-              </span>
-              <span class="go">GitHub</span>
-            </a>
-            <p class="extra"><a href="https://pypi.org/project/ransomtriage/">Also on PyPI</a></p>
-          </li>
-          <li>
-            <a class="work-link" href="https://github.com/redhat1032/kevbrief">
-              <span class="idx">03</span>
-              <span>
-                <h3>kevbrief</h3>
-                <p>A patch-priority briefing built from security news. CVEs mentioned in a handful of feeds are checked against the CISA Known Exploited Vulnerabilities catalog and FIRST EPSS. No account, database, or API key is required.</p>
-              </span>
-              <span class="go">GitHub</span>
-            </a>
-          </li>
-          <li>
-            <a class="work-link" href="https://github.com/redhat1032/OpContinuity">
-              <span class="idx">04</span>
-              <span>
-                <h3>OpContinuity</h3>
-                <p>A RAG-based advisor for writers, focused on military and survival realism.</p>
-              </span>
-              <span class="go">GitHub</span>
-            </a>
-          </li>
-        </ol>
-        <p class="kicker" style="margin-top:2.6rem">Also public</p>
-        <ul class="bench">
-          <li><a href="https://github.com/redhat1032/Threat_Detection_with_Python">Threat detection</a><span>A basic Python log parser that flags brute-force login attempts.</span></li>
-          <li><a href="https://github.com/redhat1032/Cybersecurity_Risk_Matrix">Risk matrix</a><span>Python that groups cybersecurity controls by risk level.</span></li>
-          <li><a href="https://github.com/redhat1032/Forensics_Workflow_Autopsy">Forensics workflow</a><span>A documented digital forensics case study using Autopsy on a disk image.</span></li>
-          <li><a href="https://github.com/redhat1032/secure-software-design-guide">Secure software design guide</a><span>A study guide for secure software design, around WGU D487 and CISSP Domain 8.</span></li>
-        </ul>
       </div>
     </section>
 
@@ -459,9 +430,9 @@
         <div class="contact-grid">
           <div>
             <p class="kicker">Email</p>
-            <p class="addr" id="email">douglas@weantech.com</p>
+            <p class="addr" id="email">dweant@proton.me</p>
             <div class="row">
-              <a class="btn solid" href="mailto:douglas@weantech.com">Email Douglas</a>
+              <a class="btn solid" href="mailto:dweant@proton.me">Email Douglas</a>
               <button class="btn ghost" type="button" data-copy="email">Copy address</button>
             </div>
           </div>
@@ -487,6 +458,6 @@
   </footer>
   <script src="/daily-cases.js" defer></script>
   <script src="/daily-challenge.js" defer></script>
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=20261203c" defer></script>
 </body>
 </html>
