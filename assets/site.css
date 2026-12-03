@@ -270,5 +270,5 @@ html.js:not(.rm) .reveal.visible{opacity:1;transform:none}
 @media print{
   body{background:#fff;color:#111}body::before,.top,.orbit-fig,.actions,.nav-toggle{display:none!important}
   a{color:#111}.tune article{display:block!important;break-inside:avoid}
-  html.js:not(.rm) .reveal{opacity:1;transform:none}
+  html.js:not(.rm) .reveal{opacity:1;transform:none;transition:none}
 }
