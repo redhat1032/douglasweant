@@ -129,7 +129,7 @@
       oGrid.setAttribute('d', dstr);
       const rotation = ((0.3 - phi) * 180 / Math.PI).toFixed(1);
       if (land) land.setAttribute('transform', 'rotate(' + rotation + ' ' + CX + ' ' + CY + ')');
-      const glat = (-25 * Math.PI) / 180, glon = 0.55 + phi;
+      const glat = (5 * Math.PI) / 180, glon = 0.05;
       const nx = Math.cos(glat) * Math.sin(glon), ny = -Math.sin(glat), nz = Math.cos(glat) * Math.cos(glon);
       const gx = CX + R * nx, gy = CY + R * ny;
       const stationAngle = Math.atan2(gy - CY, gx - CX) * 180 / Math.PI + 90;
