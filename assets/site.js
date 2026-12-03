@@ -168,7 +168,7 @@
       const frame = (now) => {
         const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
         last = now;
-        phi = (phi + dt * 0.12) % (Math.PI * 2);
+        // Keep Earth and the ground station fixed; only the satellite orbits.
         theta = (theta + dt * 0.55) % (Math.PI * 2);
         draw();
         raf = visible && !d.hidden ? requestAnimationFrame(frame) : 0;
