@@ -3,76 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Douglas Weant | Research, Security &amp; Exploration</title>
-  <meta name="description" content="Douglas Robert Weant. Navy signalman, CATM NCOIC, food research and development, and cybersecurity study. Public tools for ransomware triage, patch priority, and practical security.">
-  <meta name="author" content="Douglas Robert Weant">
-  <meta name="theme-color" content="#12110E">
+  <title>Douglas Weant | Cybersecurity, research, and WeanTech</title>
+  <meta name="description" content="Douglas Weant. Served in the Navy and the Air Force Reserve, holds WGU cybersecurity degrees, and runs WeanTech LLC, a company moving into satellite and ground-segment cybersecurity.">
+  <meta name="author" content="Douglas Weant">
+  <meta name="theme-color" content="#07090F">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Douglas Weant">
-  <meta property="og:title" content="Douglas Robert Weant | Research, Security &amp; Exploration">
-  <meta property="og:description" content="See further. Think deeper. Act sooner. Navy service, food research, cybersecurity study, and the tools on the bench.">
+  <meta property="og:title" content="Douglas Weant | Cybersecurity, research, and WeanTech">
+  <meta property="og:description" content="Navy and Air Force Reserve service, WGU cybersecurity degrees, and WeanTech LLC, moving into satellite and ground-segment cybersecurity.">
   <meta property="og:url" content="https://douglasweant.com/">
   <meta property="og:image" content="https://douglasweant.com/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Douglas Robert Weant. See further. Think deeper. Act sooner.">
+  <meta property="og:image:alt" content="Douglas Weant. A satellite on orbit above a dark planet.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Douglas Robert Weant | Research, Security &amp; Exploration">
-  <meta name="twitter:description" content="See further. Think deeper. Act sooner.">
+  <meta name="twitter:title" content="Douglas Weant | Cybersecurity, research, and WeanTech">
+  <meta name="twitter:description" content="Navy and Air Force Reserve service, WGU cybersecurity degrees, and WeanTech LLC.">
   <meta name="twitter:image" content="https://douglasweant.com/assets/og.png">
-  <meta name="twitter:image:alt" content="Douglas Robert Weant. See further. Think deeper. Act sooner.">
+  <meta name="twitter:image:alt" content="Douglas Weant. A satellite on orbit above a dark planet.">
   <link rel="canonical" href="https://douglasweant.com/">
   <link rel="me" href="https://github.com/redhat1032">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312110E'/%3E%3Crect width='4' height='64' fill='%23F25C3A'/%3E%3Ctext x='36' y='42' font-family='Georgia,serif' font-size='26' text-anchor='middle' fill='%23F4F0E6'%3EDW%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/horizon.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/site/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/site/apple-touch-icon.png">
+  <link rel="preload" href="/assets/site/fonts/SourceSerif4-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/site/fonts/IBMPlexSans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Douglas Robert Weant",
-    "alternateName": "Douglas Weant",
-    "url": "https://douglasweant.com/",
-    "email": "mailto:dweant@proton.me",
-    "jobTitle": "Researcher",
-    "description": "Navy signalman and Master-at-Arms, NCOIC of CATM for an air wing, food research and development, and graduate study in cybersecurity and computer science.",
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Western Governors University"
-    },
-    "knowsAbout": ["Cybersecurity", "Artificial Intelligence", "Machine Learning", "Navy signals", "Food research and development"],
-    "sameAs": ["https://github.com/redhat1032", "https://weantech.com"]
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://douglasweant.com/#douglas-weant",
+        "name": "Douglas Weant",
+        "alternateName": "Douglas Robert Weant",
+        "url": "https://douglasweant.com/",
+        "email": "douglas@weantech.com",
+        "jobTitle": "Founder, WeanTech LLC",
+        "description": "Navy signalman and Master-at-Arms, then NCOIC of Combat Arms Training and Maintenance for an Air Force Reserve air wing. Graduate degrees in cybersecurity from WGU, an MSCS in AI and machine learning in progress, and founder of WeanTech LLC, which is moving into satellite and ground-segment cybersecurity.",
+        "worksFor": { "@type": "Organization", "name": "WeanTech LLC", "url": "https://weantech.com/" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Western Governors University" },
+        "knowsAbout": ["Cybersecurity", "Satellite ground-segment security", "Artificial intelligence", "Machine learning"],
+        "sameAs": ["https://github.com/redhat1032", "https://weantech.com", "https://www.linkedin.com/in/douglas-weant"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://douglasweant.com/#website",
+        "url": "https://douglasweant.com/",
+        "name": "Douglas Weant",
+        "inLanguage": "en-US",
+        "about": { "@id": "https://douglasweant.com/#douglas-weant" }
+      }
+    ]
   }
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <a class="brand" href="/"><b>DW</b> Douglas Weant</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#path">Path</a>
-      <a href="#study">Study</a>
-      <a href="#watch">Watch</a>
-      <a href="#contact">Contact</a>
-      <a href="https://github.com/redhat1032">GitHub</a>
-    </nav>
+  <header class="top" id="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="Douglas Weant, home">douglas<em>weant</em><span class="cur" aria-hidden="true">&#9610;</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="#weantech">WeanTech</a>
+        <a href="#work">Work</a>
+        <a href="#path">Path</a>
+        <a href="#study">Study</a>
+        <a href="#watch">Watch</a>
+        <a href="/blog/">Notes</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/redhat1032">GitHub</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid">
+      <div class="wrap hero-grid">
         <div>
-          <p class="kicker">Douglas Robert Weant</p>
-          <h1 id="hero-title">See further.<br><em>Think deeper.</em></h1>
-          <p class="lede">Act sooner. Navy signalman and Master-at-Arms, then NCOIC of CATM for an air wing in the Air Force Reserve. Hands-on research and development in food manufacturing. A completed master's in cybersecurity, and a master's in computer science, AI and machine learning, still underway.</p>
+          <p class="kicker">Douglas Robert Weant &middot; Personal site</p>
+          <h1 id="hero-title">See further.<br><em>Think deeper.</em><br>Act sooner.</h1>
+          <p class="lede">I run <a href="https://weantech.com">WeanTech LLC</a>, a small company moving into satellite and ground-segment cybersecurity. Before that: Navy signalman and Master-at-Arms, then NCOIC of Combat Arms Training and Maintenance (CATM) for an Air Force Reserve air wing, and hands-on research and development in food manufacturing. Two WGU cybersecurity degrees are complete, and a master's in computer science, AI and machine learning, is still underway.</p>
           <div class="actions">
-            <a class="btn solid" href="#work">The work</a>
-            <a class="btn" href="#contact">Write</a>
+            <a class="btn solid" href="#weantech">WeanTech</a>
+            <a class="btn ghost" href="#work">The work</a>
+            <a class="btn ghost" href="#contact">Write</a>
           </div>
           <ul class="marks">
             <li>Navy signalman</li>
@@ -84,21 +101,47 @@
             <li>M.S. CS, in progress</li>
           </ul>
         </div>
-        <div class="instrument">
-          <div class="dial-wrap">
-            <canvas id="bearing" aria-hidden="true"></canvas>
-          </div>
-          <div class="readout">
-            <div class="bearing-row">
-              <span id="bearing-label">Bearing</span>
-              <b id="bearing-deg">018°</b>
-            </div>
-            <input class="bearing-range" id="bearing-range" type="range" min="0" max="359" value="18" aria-labelledby="bearing-label">
-            <div class="tuned">
-              <p class="kicker" id="bearing-line">See further. Think deeper. Act sooner.</p>
-              <strong id="bearing-chapter">Notice. Understand. Communicate.</strong>
-              <p>Drag the dial, or move the slider. Each sector tunes a line from the path below.</p>
-            </div>
+        <figure class="orbit-fig" id="orbit">
+          <svg viewBox="8 72 384 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A small satellite on a tilted orbit around a slowly turning dark planet, with a ground station on the surface.">
+            <defs>
+              <radialGradient id="planetFill" cx="36%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#243044"/><stop offset="38%" stop-color="#151d2c"/><stop offset="72%" stop-color="#0c121c"/><stop offset="100%" stop-color="#07090f"/>
+              </radialGradient>
+              <clipPath id="planetClip"><circle cx="200" cy="200" r="110"/></clipPath>
+            </defs>
+            <g transform="rotate(-20 200 200)">
+              <path class="o-back" id="oBack"/>
+              <g id="satBack" class="o-sat-g"><rect class="o-sat" x="-8" y="-2.2" width="6" height="4.4"/><rect class="o-sat" x="-2.6" y="-3.4" width="5.2" height="6.8" rx=".7"/><rect class="o-sat" x="2" y="-2.2" width="6" height="4.4"/></g>
+            </g>
+            <circle class="o-atmo" cx="200" cy="200" r="114"/>
+            <circle cx="200" cy="200" r="110" fill="url(#planetFill)"/>
+            <g clip-path="url(#planetClip)"><path class="o-grid" id="oGrid"/></g>
+            <path class="o-limb" d="M 114.4 128.6 A 110 110 0 0 1 192.6 90.6"/>
+            <circle class="o-gs" id="oGs" r="2.6"/>
+            <g transform="rotate(-20 200 200)">
+              <path class="o-front" id="oFront"/>
+              <g id="satFront"><rect class="o-sat" x="-8" y="-2.2" width="6" height="4.4"/><rect class="o-sat" x="-2.6" y="-3.4" width="5.2" height="6.8" rx=".7"/><rect class="o-sat" x="2" y="-2.2" width="6" height="4.4"/></g>
+            </g>
+          </svg>
+          <figcaption>Illustration. Not a live tracker.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="weantech" aria-labelledby="weantech-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="weantech-title">WeanTech LLC</h2>
+          <p>Satellite security, starting on the ground.</p>
+        </div>
+        <div class="panel">
+          <p class="kicker">Early stage</p>
+          <h3>Ground-segment cybersecurity for small satellites.</h3>
+          <p>WeanTech LLC is a small company I lead. Its direction is satellite and ground-segment cybersecurity. My food research and development background is where I come from, not what WeanTech sells. The work so far is one open-source prototype, kevbrief-space, and one write-up about it. I have not yet done satellite client work, and there are no published clients, partners, or products beyond that.</p>
+          <div class="row">
+            <a class="btn" href="https://weantech.com">weantech.com</a>
+            <a class="btn ghost" href="https://weantech.com/writing/kevbrief-space">Read the write-up</a>
+            <a class="btn ghost" href="https://weantech.com/about">About WeanTech</a>
           </div>
         </div>
       </div>
@@ -112,8 +155,19 @@
         </div>
         <ol class="work">
           <li>
-            <a class="work-link" href="https://github.com/redhat1032/ransomware-triage">
+            <a class="work-link" href="https://github.com/redhat1032/kevbrief-space">
               <span class="idx">01</span>
+              <span>
+                <h3>kevbrief-space</h3>
+                <p>WeanTech's first project. A prototype that ranks small-satellite ground-segment software vulnerabilities by whether the affected component can send spacecraft commands, not by generic severity alone. Open source. It runs on public advisories and a sample inventory, not on anyone's ground station.</p>
+              </span>
+              <span class="go">GitHub</span>
+            </a>
+            <p class="extra"><a href="https://weantech.com/writing/kevbrief-space">Read the write-up on weantech.com</a></p>
+          </li>
+          <li>
+            <a class="work-link" href="https://github.com/redhat1032/ransomware-triage">
+              <span class="idx">02</span>
               <span>
                 <h3>ransomtriage</h3>
                 <p>Offline, privacy-preserving first-hour ransomware triage. It suggests a likely family, notes whether a free decryptor is known, extracts indicators, and prints a first-hour checklist. Nothing is uploaded. Beta: a lead, not a conclusion.</p>
@@ -124,7 +178,7 @@
           </li>
           <li>
             <a class="work-link" href="https://github.com/redhat1032/kevbrief">
-              <span class="idx">02</span>
+              <span class="idx">03</span>
               <span>
                 <h3>kevbrief</h3>
                 <p>A patch-priority briefing built from security news. CVEs mentioned in a handful of feeds are checked against the CISA Known Exploited Vulnerabilities catalog and FIRST EPSS. No account, database, or API key is required.</p>
@@ -134,7 +188,7 @@
           </li>
           <li>
             <a class="work-link" href="https://github.com/redhat1032/OpContinuity">
-              <span class="idx">03</span>
+              <span class="idx">04</span>
               <span>
                 <h3>OpContinuity</h3>
                 <p>A RAG-based advisor for writers, focused on military and survival realism.</p>
@@ -143,7 +197,7 @@
             </a>
           </li>
         </ol>
-        <p class="kicker" style="margin-top:48px">Also public</p>
+        <p class="kicker" style="margin-top:2.6rem">Also public</p>
         <ul class="bench">
           <li><a href="https://github.com/redhat1032/Threat_Detection_with_Python">Threat detection</a><span>A basic Python log parser that flags brute-force login attempts.</span></li>
           <li><a href="https://github.com/redhat1032/Cybersecurity_Risk_Matrix">Risk matrix</a><span>Python that groups cybersecurity controls by risk level.</span></li>
@@ -175,7 +229,7 @@
             <div>
               <p class="kicker">Protection and training</p>
               <h3>Judgment belongs beside the equipment.</h3>
-              <p>My service also included Master-at-Arms work and Air Force Security Forces – CATM. In the reserves, I served as NCOIC of CATM for an air wing.</p>
+              <p>My service also included Master-at-Arms work and Air Force Security Forces – CATM. In the Air Force Reserve, I served as NCOIC of Combat Arms Training and Maintenance (CATM) for an air wing.</p>
               <p class="take">Protection takes preparation, instruction, and judgment under real conditions.</p>
             </div>
           </li>
@@ -193,7 +247,7 @@
             <div>
               <p class="kicker">Cybersecurity</p>
               <h3>Build protection that helps people.</h3>
-              <p>My academic path includes cybersecurity, and my projects include ransomware triage. I am interested in protection that does useful work rather than simply checking a box.</p>
+              <p>My academic path includes cybersecurity, and my projects include ransomware triage and, through WeanTech, satellite ground-segment security. I am interested in protection that does useful work rather than simply checking a box.</p>
               <p class="take">A security control needs to work for the people using it.</p>
             </div>
           </li>
@@ -211,7 +265,7 @@
             <div>
               <p class="kicker">The next horizon</p>
               <h3>Research with a protective purpose.</h3>
-              <p>A doctorate is a longer-term goal. The questions drawing me toward it involve human behavior, AI-assisted judgment, and a stronger scientific foundation for cybersecurity.</p>
+              <p>My next academic target is a PhD in Space Cybersecurity at Capitol Technology University. It is planned; I am not enrolled. The questions drawing me toward it involve human behavior, AI-assisted judgment, and a stronger scientific foundation for cybersecurity.</p>
               <p class="take">Use the tools to protect people and make the system better.</p>
             </div>
           </li>
@@ -309,7 +363,7 @@
             <p class="kicker">The learning forge</p>
             <h3>Stay with the difficult problem.</h3>
             <p>Learning means doing the work, testing your understanding, and staying with a difficult problem long enough to make progress.</p>
-            <p class="take">I want to co-create with AI, understand what I build, and carry that curiosity into doctoral research.</p>
+            <p class="take">I want to co-create with AI, understand what I build, and carry that curiosity into doctoral research, which I am planning.</p>
           </article>
           <article id="panel-ls-5">
             <p class="kicker">The AI sea</p>
@@ -321,7 +375,7 @@
             <p class="kicker">The next horizon</p>
             <h3>The tools change.</h3>
             <p>The tools change. The reason for using them can stay the same: protect people and make systems better.</p>
-            <p class="take">My longer-term goal is research that contributes to useful protective technology and a stronger scientific foundation for cybersecurity.</p>
+            <p class="take">My longer-term goal is research, planned in space cybersecurity, that contributes to useful protective technology and a stronger scientific foundation for cybersecurity.</p>
           </article>
         </fieldset>
       </div>
@@ -403,24 +457,24 @@
     <section id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="contact-title">Convergence</h2>
-          <p>PGP-encrypted email is preferred. The key is public.</p>
+          <h2 id="contact-title">Contact</h2>
+          <p>Email is the best way to reach me. For encrypted mail, my PGP key is public.</p>
         </div>
         <div class="contact-grid">
           <div>
             <p class="kicker">Email</p>
-            <p class="addr" id="email">dweant@proton.me</p>
+            <p class="addr" id="email">douglas@weantech.com</p>
             <div class="row">
-              <a class="btn solid" href="mailto:dweant@proton.me">Email Douglas</a>
-              <button class="btn" type="button" data-copy="email">Copy address</button>
+              <a class="btn solid" href="mailto:douglas@weantech.com">Email Douglas</a>
+              <button class="btn ghost" type="button" data-copy="email">Copy address</button>
             </div>
           </div>
           <div id="pgp">
-            <p class="kicker">PGP fingerprint</p>
+            <p class="kicker">PGP key &middot; dweant@proton.me</p>
             <p class="fp" id="fingerprint">DA37 81CC FFE4 8F08 B6AF F5F9 640A 90CF 4215 36DE</p>
             <div class="row">
-              <a class="btn" href="/assets/dw-weant-publickey.asc">Public key</a>
-              <button class="btn" type="button" data-copy="fingerprint">Copy fingerprint</button>
+              <a class="btn ghost" href="/assets/dw-weant-publickey.asc">Public key</a>
+              <button class="btn ghost" type="button" data-copy="fingerprint">Copy fingerprint</button>
             </div>
           </div>
         </div>
@@ -430,13 +484,13 @@
 
   <footer>
     <div class="wrap">
-      <p>© 2026 Douglas Robert Weant. <a href="https://weantech.com">WeanTech LLC</a> is my independent company.</p>
-      <p><a href="/blog/">Field notes</a> · <a href="/wgu-showcase/">Academic showcase</a> · <a href="https://github.com/redhat1032">GitHub</a></p>
+      <p>&copy; 2026 Douglas Robert Weant. <a href="https://weantech.com">WeanTech LLC</a> is my independent company.</p>
       <p>Made with curiosity. Still being revised.</p>
+      <p><a href="/blog/">Field notes</a> &middot; <a href="/wgu-showcase/">Academic showcase</a> &middot; <a href="https://github.com/redhat1032">GitHub</a> &middot; <a href="https://www.linkedin.com/in/douglas-weant">LinkedIn</a></p>
     </div>
   </footer>
   <script src="/daily-cases.js" defer></script>
   <script src="/daily-challenge.js" defer></script>
-  <script src="/horizon.js" defer></script>
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>

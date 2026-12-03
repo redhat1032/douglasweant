@@ -1,4 +1,4 @@
-/* Blog-only rules. Tokens, hero and footer come from ../styles.css. */
+/* Blog-only rules. Tokens, nav and footer come from /assets/site.css. */
 .bl-empty{border:1px dashed var(--line);padding:clamp(28px,5vw,56px);max-width:720px}
 .bl-empty h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px}
 

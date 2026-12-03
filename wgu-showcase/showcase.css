@@ -1,4 +1,4 @@
-/* Showcase-only rules. Tokens, type, hero, course line, stats and certs come from ../styles.css. */
+/* Showcase-only rules. Tokens, type, nav and footer come from /assets/site.css. */
 body.nojs .sc-tools{display:none}
 
 .sc-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:32px 0 8px}

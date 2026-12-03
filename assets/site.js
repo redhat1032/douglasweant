@@ -1,10 +1,14 @@
-/* Homepage behavior: nav, bearing instrument, daily watch, copy buttons.
+/* douglasweant.com behavior: nav, external links, reveal, orbit figure,
+   copy buttons, course line (showcase), and the daily Spot the Intruder lab.
    Content stays in the HTML. This file only adds interaction. */
 (function () {
   'use strict';
   const d = document;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   d.documentElement.classList.add('js');
+  if (reduce) d.documentElement.classList.add('rm');
+  if (d.body.classList.contains('nojs')) { d.body.classList.remove('nojs'); d.body.classList.add('js'); }
+
   d.querySelectorAll('a[href^="http"]').forEach((anchor) => {
     let url;
     try { url = new URL(anchor.href); } catch (error) { return; }
@@ -19,218 +23,43 @@
       }
     }
   });
-  if (reduce) d.documentElement.classList.add('rm');
 
   const legacy = { '01': 'path', '02': 'channels', '03': 'watch', '04': 'channels', '05': 'lessons', '06': 'contact' };
   const hash = location.hash.replace('#', '');
-  if (legacy[hash]) {
+  if (legacy[hash] && d.getElementById('watch')) {
     const next = '#' + legacy[hash];
     if (location.hash !== next) history.replaceState(null, '', next);
   }
 
-  const top = d.querySelector('.top');
+  /* nav */
+  const top = d.getElementById('top');
   const toggle = d.querySelector('.nav-toggle');
   const nav = d.getElementById('site-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    nav.addEventListener('click', (event) => {
-      if (event.target.closest('a')) {
-        nav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
+  const setOpen = (open) => {
+    if (!top || !toggle) return;
+    top.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  if (toggle && nav && top) {
+    toggle.addEventListener('click', () => setOpen(!top.classList.contains('open')));
+    nav.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
     d.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-        nav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
-      }
+      if (event.key === 'Escape' && top.classList.contains('open')) { setOpen(false); toggle.focus(); }
     });
   }
-  if (top) {
-    const onScroll = () => top.classList.toggle('is-scrolled', scrollY > 8);
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
 
-  const chapters = [
-    { label: 'Navy signals', title: 'Notice. Understand. Communicate.' },
-    { label: 'Protection and training', title: 'Judgment belongs beside the equipment.' },
-    { label: 'Food research', title: 'Follow the effects through the process.' },
-    { label: 'Cybersecurity', title: 'Build protection that helps people.' },
-    { label: 'Computer science and AI', title: 'A convincing answer still needs testing.' },
-    { label: 'The next horizon', title: 'Research with a protective purpose.' }
-  ];
-  const lines = [
-    'See further. Think deeper. Act sooner.',
-    'Defend. Automate. Build. Improve.',
-    'Old principles. New battlefields.',
-    'Same ocean. New threats. Higher stakes.'
-  ];
-
-  const canvas = d.getElementById('bearing');
-  const range = d.getElementById('bearing-range');
-  const degEl = d.getElementById('bearing-deg');
-  const lineEl = d.getElementById('bearing-line');
-  const chapterEl = d.getElementById('bearing-chapter');
-  if (canvas && range && degEl && lineEl && chapterEl) {
-    const ctx = canvas.getContext('2d');
-    const wrap = canvas.parentElement;
-    let shown = Number(range.value) || 0;
-    let goal = shown;
-    let spin = 0;
-    let raf = 0;
-    let visible = true;
-    let dpr = 1;
-    let w = 0;
-    let h = 0;
-
-    const fit = () => {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width < 2 || rect.height < 2) return false;
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      const bw = Math.round(rect.width * dpr);
-      const bh = Math.round(rect.height * dpr);
-      if (canvas.width !== bw || canvas.height !== bh) {
-        canvas.width = bw;
-        canvas.height = bh;
-      }
-      w = rect.width;
-      h = rect.height;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return true;
-    };
-
-    const paint = () => {
-      if (!fit()) return;
-      ctx.clearRect(0, 0, w, h);
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-      const R = Math.min(w, h) * 0.42;
-      const turn = (spin * Math.PI) / 180;
-      ctx.lineCap = 'butt';
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(244,240,230,0.28)';
-      [1, 0.78, 0.5].forEach((scale) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, R * scale, 0, Math.PI * 2);
-        ctx.stroke();
+  /* reveal on scroll */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const items = d.querySelectorAll('.panel, .work li, .path li, .degrees li, .contact-grid > div, .tune article');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
       });
-      for (let i = 0; i < 72; i++) {
-        const major = i % 6 === 0;
-        const a = (i / 72) * Math.PI * 2 - Math.PI / 2 + turn;
-        const inner = R * (major ? 0.86 : 0.93);
-        ctx.strokeStyle = major ? 'rgba(244,240,230,0.75)' : 'rgba(244,240,230,0.28)';
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(a) * inner, cy + Math.sin(a) * inner);
-        ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
-        ctx.stroke();
-      }
-      const start = -Math.PI / 2;
-      const end = start + (shown * Math.PI) / 180;
-      ctx.strokeStyle = '#F25C3A';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(cx, cy, R * 0.64, start, end, false);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + Math.cos(end) * R * 0.74, cy + Math.sin(end) * R * 0.74);
-      ctx.stroke();
-      ctx.fillStyle = '#F0D7A4';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(18,17,14,0.9)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    };
-
-    const publish = () => {
-      const value = Math.round(shown) % 360;
-      const chapter = chapters[Math.min(5, Math.floor(value / 60))];
-      const line = lines[Math.min(3, Math.floor(value / 90))];
-      degEl.textContent = String(value).padStart(3, '0') + '°';
-      lineEl.textContent = line;
-      chapterEl.textContent = chapter.title;
-      range.setAttribute('aria-valuetext', value + ' degrees. ' + chapter.label + '. ' + chapter.title);
-    };
-
-    const frame = (now) => {
-      if (!reduce) spin = (now / 90) % 360;
-      shown += (goal - shown) * (reduce ? 1 : 0.18);
-      if (Math.abs(goal - shown) < 0.05) shown = goal;
-      paint();
-      publish();
-      if (!reduce && visible) raf = requestAnimationFrame(frame);
-    };
-
-    const wake = () => {
-      cancelAnimationFrame(raf);
-      if (reduce) {
-        shown = goal;
-        paint();
-        publish();
-        return;
-      }
-      raf = requestAnimationFrame(frame);
-    };
-
-    range.addEventListener('input', () => {
-      goal = Number(range.value);
-      if (reduce) {
-        shown = goal;
-        paint();
-        publish();
-      }
-    });
-
-    const point = (event) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = event.clientX - rect.left - rect.width / 2;
-      const y = event.clientY - rect.top - rect.height / 2;
-      let deg = (Math.atan2(y, x) * 180) / Math.PI + 90;
-      if (deg < 0) deg += 360;
-      goal = deg;
-      range.value = String(Math.round(deg) % 360);
-      if (reduce) {
-        shown = goal;
-        paint();
-        publish();
-      }
-    };
-    canvas.addEventListener('pointerdown', (event) => {
-      canvas.setPointerCapture(event.pointerId);
-      point(event);
-    });
-    canvas.addEventListener('pointermove', (event) => {
-      if (canvas.hasPointerCapture(event.pointerId)) point(event);
-    });
-
-    const hero = canvas.closest('.hero');
-    if (hero && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        visible = entries.some((entry) => entry.isIntersecting);
-        if (visible) wake();
-        else cancelAnimationFrame(raf);
-      });
-      io.observe(hero);
-    }
-    d.addEventListener('visibilitychange', () => {
-      if (d.hidden) cancelAnimationFrame(raf);
-      else if (visible) wake();
-    });
-    addEventListener('resize', () => {
-      paint();
-    });
-    publish();
-    wake();
-    if (wrap) wrap.setAttribute('aria-hidden', 'true');
+    }, { threshold: 0.08 });
+    items.forEach((item) => { item.classList.add('reveal'); io.observe(item); });
   }
 
+  /* copy buttons */
   d.querySelectorAll('[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {
       const source = d.getElementById(button.getAttribute('data-copy'));
@@ -254,6 +83,84 @@
       }
     });
   });
+
+  /* course line (academic showcase) */
+  const list = d.getElementById('courseList');
+  const fill = d.getElementById('fill');
+  if (list && fill) {
+    const stops = Array.from(list.querySelectorAll('.stop'));
+    stops.forEach((s) => s.classList.toggle('lit', !s.classList.contains('pending')));
+    const set = () => { fill.style.height = stops[stops.length - 1].offsetTop + 'px'; };
+    set();
+    addEventListener('resize', set);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(set);
+  }
+
+  /* orbit figure: a satellite on a tilted orbit around a slowly turning planet */
+  const fig = d.getElementById('orbit');
+  if (fig) {
+    const CX = 200, CY = 200, R = 110, A = 175, B = 62, SVGNS = 'http://www.w3.org/2000/svg';
+    const oBack = d.getElementById('oBack'), oFront = d.getElementById('oFront'), oGrid = d.getElementById('oGrid');
+    const gs = d.getElementById('oGs'), satF = d.getElementById('satFront'), satB = d.getElementById('satBack');
+    const rot = (x, y) => { const a = (-20 * Math.PI) / 180; return [CX + (x - CX) * Math.cos(a) - (y - CY) * Math.sin(a), CY + (x - CX) * Math.sin(a) + (y - CY) * Math.cos(a)]; };
+    // orbit paths (screen y>CY is the near side)
+    const pts = (from, to) => { let p = ''; for (let i = 0; i <= 90; i++) { const t = from + ((to - from) * i) / 90; p += (i ? 'L' : 'M') + (CX + A * Math.cos(t)).toFixed(1) + ' ' + (CY + B * Math.sin(t)).toFixed(1); } return p; };
+    oFront.setAttribute('d', pts(0, Math.PI));
+    oBack.setAttribute('d', pts(Math.PI, Math.PI * 2));
+    const place = (theta) => {
+      const x = CX + A * Math.cos(theta), y = CY + B * Math.sin(theta);
+      const near = Math.sin(theta) >= 0;
+      satF.style.display = near ? '' : 'none';
+      satB.style.display = near ? 'none' : '';
+      (near ? satF : satB).setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')');
+    };
+    const LAT = [-60, -30, 0, 30, 60].map((v) => (v * Math.PI) / 180);
+    const grid = (phi) => {
+      let dstr = '';
+      for (let k = 0; k < 6; k++) {   // meridians
+        const lon = phi + (k * Math.PI) / 6 * 2;
+        let pen = false;
+        for (let j = -18; j <= 18; j++) {
+          const lat = (j * Math.PI) / 36;
+          const vis = Math.cos(lat) * Math.cos(lon) > 0.02;
+          if (!vis) { pen = false; continue; }
+          const x = CX + R * Math.cos(lat) * Math.sin(lon), y = CY - R * Math.sin(lat);
+          dstr += (pen ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+          pen = true;
+        }
+      }
+      LAT.forEach((lat) => {            // parallels
+        const y = CY - R * Math.sin(lat), w = R * Math.cos(lat);
+        dstr += 'M' + (CX - w).toFixed(1) + ' ' + y.toFixed(1) + 'L' + (CX + w).toFixed(1) + ' ' + y.toFixed(1);
+      });
+      oGrid.setAttribute('d', dstr);
+      // ground station at fixed lat/lon on the surface, visible on the near side
+      const glat = (28 * Math.PI) / 180, glon = 0.55 + phi;
+      const vis = Math.cos(glon) > 0.05;
+      gs.style.display = vis ? '' : 'none';
+      gs.setAttribute('cx', (CX + R * Math.cos(glat) * Math.sin(glon)).toFixed(1));
+      gs.setAttribute('cy', (CY - R * Math.sin(glat)).toFixed(1));
+    };
+    let phi = 0.3, theta = 0.9, raf = 0, last = 0, visible = true;
+    const draw = () => { grid(phi); place(theta); };
+    draw();
+    if (!reduce) {
+      const frame = (now) => {
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+        last = now;
+        phi = (phi + dt * 0.12) % (Math.PI * 2);
+        theta = (theta + dt * 0.55) % (Math.PI * 2);
+        draw();
+        raf = visible && !d.hidden ? requestAnimationFrame(frame) : 0;
+      };
+      const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => { visible = entries.some((e) => e.isIntersecting); if (visible) wake(); }).observe(fig);
+      }
+      d.addEventListener('visibilitychange', () => { if (!d.hidden && visible) wake(); });
+      wake();
+    }
+  }
 
   const lab = d.getElementById('lab');
   const logic = window.DailyLabLogic;
