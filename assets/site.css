@@ -285,3 +285,17 @@ html.js:not(.rm) .reveal.visible{opacity:1;transform:none}
 .station-dish{fill:#182235;stroke:var(--signal);stroke-width:1.4;stroke-linecap:round}
 .station-feed{fill:none;stroke:var(--ivory);stroke-width:.8}
 .station-feedpoint,.station-pad{fill:var(--signal)}
+
+/* Physics orbit scene (ported from weantech.com PR #10), scoped to the hero figure */
+.orbit-fig .orbit-back{fill:none;stroke:var(--line);stroke-width:1;opacity:.45}
+.orbit-fig .orbit-front{fill:none;stroke:#4a6385;stroke-width:1.25;opacity:.95}
+.orbit-fig .planet-atmosphere{fill:none;stroke:var(--signal);stroke-width:1;opacity:.2}
+.orbit-fig .planet-limb{fill:none;stroke:var(--ivory);stroke-width:1.1;opacity:.32;stroke-linecap:round}
+.orbit-fig .planet-grid{fill:none;stroke:var(--ivory);stroke-width:.7;opacity:.16;stroke-linecap:round;stroke-linejoin:round}
+.orbit-fig .station-body,.orbit-fig .sat-body{fill:var(--signal)}
+.orbit-fig .sat.is-behind,.orbit-fig .station.is-behind{opacity:.38}
+.orbit-fig .sat.is-hidden,.orbit-fig .station.is-hidden{opacity:0}
+.orbit-fig .link{fill:none;stroke:var(--signal);stroke-width:1;opacity:0;stroke-linecap:round}
+.orbit-fig .link.is-on{opacity:.38}
+.orbit-fig .pulse{fill:var(--signal);opacity:.95}
+@media (prefers-reduced-motion:reduce){.orbit-fig .link.is-on{opacity:.45}}
